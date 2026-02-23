@@ -1,0 +1,107 @@
+:root {
+    --neon-magenta: #ff00ff;
+    --neon-cyan: #00ffff;
+    --neon-lime: #39ff14;
+    --bg-dark: #0a0a0f;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+canvas {
+    display: block;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#score {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+#health-bar {
+    width: 200px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--neon-magenta);
+    box-shadow: 0 0 5px var(--neon-magenta);
+}
+
+#health-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--neon-magenta);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.8);
+    pointer-events: auto;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 80px;
+    margin-bottom: 40px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-magenta);
+    letter-spacing: 10px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 20px;
+    background: transparent;
+    color: var(--neon-lime);
+    border: 2px solid var(--neon-lime);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 10px var(--neon-lime);
+}
+
+.hidden {
+    display: none !important;
+}

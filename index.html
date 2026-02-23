@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Recoil</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="ui-layer">
+      <div id="hud">
+        <div id="score">KILLS: 0</div>
+        <div id="wave-display">WAVE: 1</div>
+        <div id="fps">FPS: 0</div>
+        <div id="health-bar">
+          <div id="health-fill"></div>
+        </div>
+      </div>
+      <div id="menu" class="overlay">
+        <h1>NEON RECOIL</h1>
+        <div class="mode-selection">
+          <button id="survival-btn">SURVIVAL ARENA</button>
+          <button id="challenge-btn">CHALLENGE ROOMS</button>
+          <button id="pvp-btn" disabled>PVP (LOCKED)</button>
+        </div>
+        <div id="high-scores-list" style="margin-top: 20px; text-align: center; color: var(--bio-green);"></div>
+        <p style="margin-top: 20px; color: #888; font-size: 14px;">CONTROLS: CLICK TO SHOOT & MOVE</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

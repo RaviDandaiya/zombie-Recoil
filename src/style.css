@@ -1,0 +1,155 @@
+:root {
+    --bio-green: #39ff14;
+    --blood-red: #bb0000;
+    --decay-dark: #050805;
+    --rust-orange: #d35400;
+    --bg-dark: #0a0a0f;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--decay-dark);
+    font-family: 'Courier New', Courier, monospace;
+    color: #e0e0e0;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle, #1a2a1a 0%, #050805 100%);
+}
+
+canvas {
+    display: block;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--bio-green);
+    box-shadow: inset 0 0 10px var(--bio-green), 0 0 15px rgba(57, 255, 20, 0.3);
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+}
+
+#score,
+#wave-display,
+#fps {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--bio-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+}
+
+#health-bar {
+    width: 250px;
+    height: 12px;
+    background: #222;
+    border: 1px solid var(--rust-orange);
+    position: relative;
+    overflow: hidden;
+}
+
+#health-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--blood-red), #ff0000);
+    box-shadow: 0 0 10px var(--blood-red);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.9);
+    pointer-events: auto;
+    z-index: 10;
+    border: 10px solid rgba(187, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 70px;
+    margin-bottom: 20px;
+    color: var(--blood-red);
+    text-shadow: 0 0 20px var(--blood-red), 0 0 5px white;
+    letter-spacing: 5px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+button {
+    padding: 15px 50px;
+    font-size: 22px;
+    background: #111;
+    color: var(--bio-green);
+    border: 3px solid var(--bio-green);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    font-family: inherit;
+    font-weight: bold;
+    box-shadow: 0 0 10px var(--bio-green);
+}
+
+.mode-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #444;
+    color: #666;
+    box-shadow: none;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+        color: var(--neon-lime);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 0.2s ease-out;
+    display: inline-block;
+}
